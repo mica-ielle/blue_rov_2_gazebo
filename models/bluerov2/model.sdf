@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="bluerov2">
+    <link name="base_link">
+      <inertial><mass>11.200</mass><inertia><ixx>0.16</ixx><iyy>0.18</iyy><izz>0.20</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="corps"><geometry><mesh><scale>0.025 0.025 0.025</scale><uri>model://bluerov2/meshes/bluerov2.dae</uri></mesh></geometry></visual>
+      <collision name="flotteur"><pose>0 0 0.08497 0 0 0</pose><geometry><box><size>0.45 0.339 0.05605</size></box></geometry></collision>
+      <collision name="patin_gauche"><pose>0 0.1545 -0.0615 0 0 0</pose><geometry><box><size>0.45 0.03 0.103</size></box></geometry></collision>
+      <collision name="patin_droit"><pose>0 -0.1545 -0.0615 0 0 0</pose><geometry><box><size>0.45 0.03 0.103</size></box></geometry></collision>
+      <light name="phare1" type="spot"><pose>0.23 0.14 -0.055 0 -1.48 0</pose><cast_shadows>false</cast_shadows><diffuse>1 0.97 0.88 1</diffuse><specular>0.2 0.2 0.2 1</specular><intensity>1.1</intensity><attenuation><range>18</range><constant>0.3</constant><linear>0.1</linear><quadratic>0.03</quadratic></attenuation><direction>0 0 -1</direction><spot><inner_angle>0.6</inner_angle><outer_angle>1.4</outer_angle><falloff>0.8</falloff></spot></light>
+      <light name="phare2" type="spot"><pose>0.23 -0.14 -0.055 0 -1.48 0</pose><cast_shadows>false</cast_shadows><diffuse>1 0.97 0.88 1</diffuse><specular>0.2 0.2 0.2 1</specular><intensity>1.1</intensity><attenuation><range>18</range><constant>0.3</constant><linear>0.1</linear><quadratic>0.03</quadratic></attenuation><direction>0 0 -1</direction><spot><inner_angle>0.6</inner_angle><outer_angle>1.4</outer_angle><falloff>0.8</falloff></spot></light>
+      <sensor name="camera" type="camera"><pose>0.235 0 0.032 0 0 0</pose><topic>bluerov2/camera</topic><update_rate>15</update_rate><always_on>true</always_on><camera><horizontal_fov>1.4</horizontal_fov><image><width>640</width><height>480</height><format>R8G8B8</format></image><clip><near>0.03</near><far>300</far></clip></camera></sensor>
+      <sensor name="imu" type="imu"><topic>bluerov2/imu</topic><update_rate>50</update_rate><always_on>true</always_on></sensor>
+    </link>
+    <link name="thruster1"><pose>0.14 -0.092 0 0 0 0.785398</pose>
+      <inertial><mass>0.05</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="helice"><pose>0 0 0 0 0 -1.570796</pose><geometry><mesh><uri>model://bluerov2/meshes/t200_ccw_prop.dae</uri></mesh></geometry></visual>
+    </link>
+    <joint name="thruster1_joint" type="revolute"><parent>base_link</parent><child>thruster1</child><axis><xyz>1 0 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster"><namespace>bluerov2</namespace><joint_name>thruster1_joint</joint_name><thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.1</propeller_diameter><velocity_control>true</velocity_control><use_angvel_cmd>false</use_angvel_cmd><max_thrust_cmd>32</max_thrust_cmd><min_thrust_cmd>-32</min_thrust_cmd></plugin>
+    <link name="thruster2"><pose>0.14 0.092 0 0 0 -0.785398</pose>
+      <inertial><mass>0.05</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="helice"><pose>0 0 0 0 0 -1.570796</pose><geometry><mesh><uri>model://bluerov2/meshes/t200_ccw_prop.dae</uri></mesh></geometry></visual>
+    </link>
+    <joint name="thruster2_joint" type="revolute"><parent>base_link</parent><child>thruster2</child><axis><xyz>1 0 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster"><namespace>bluerov2</namespace><joint_name>thruster2_joint</joint_name><thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.1</propeller_diameter><velocity_control>true</velocity_control><use_angvel_cmd>false</use_angvel_cmd><max_thrust_cmd>32</max_thrust_cmd><min_thrust_cmd>-32</min_thrust_cmd></plugin>
+    <link name="thruster3"><pose>-0.14 -0.092 0 0 0 -0.785398</pose>
+      <inertial><mass>0.05</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="helice"><pose>0 0 0 0 0 -1.570796</pose><geometry><mesh><uri>model://bluerov2/meshes/t200_cw_prop.dae</uri></mesh></geometry></visual>
+    </link>
+    <joint name="thruster3_joint" type="revolute"><parent>base_link</parent><child>thruster3</child><axis><xyz>1 0 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster"><namespace>bluerov2</namespace><joint_name>thruster3_joint</joint_name><thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.1</propeller_diameter><velocity_control>true</velocity_control><use_angvel_cmd>false</use_angvel_cmd><max_thrust_cmd>32</max_thrust_cmd><min_thrust_cmd>-32</min_thrust_cmd></plugin>
+    <link name="thruster4"><pose>-0.14 0.092 0 0 0 0.785398</pose>
+      <inertial><mass>0.05</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="helice"><pose>0 0 0 0 0 -1.570796</pose><geometry><mesh><uri>model://bluerov2/meshes/t200_cw_prop.dae</uri></mesh></geometry></visual>
+    </link>
+    <joint name="thruster4_joint" type="revolute"><parent>base_link</parent><child>thruster4</child><axis><xyz>1 0 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster"><namespace>bluerov2</namespace><joint_name>thruster4_joint</joint_name><thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.1</propeller_diameter><velocity_control>true</velocity_control><use_angvel_cmd>false</use_angvel_cmd><max_thrust_cmd>32</max_thrust_cmd><min_thrust_cmd>-32</min_thrust_cmd></plugin>
+    <link name="thruster5"><pose>0 -0.109 0.077 0 -1.570796 0</pose>
+      <inertial><mass>0.05</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="helice"><pose>0 0 0 0 0 -1.570796</pose><geometry><mesh><uri>model://bluerov2/meshes/t200_ccw_prop.dae</uri></mesh></geometry></visual>
+    </link>
+    <joint name="thruster5_joint" type="revolute"><parent>base_link</parent><child>thruster5</child><axis><xyz>1 0 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster"><namespace>bluerov2</namespace><joint_name>thruster5_joint</joint_name><thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.1</propeller_diameter><velocity_control>true</velocity_control><use_angvel_cmd>false</use_angvel_cmd><max_thrust_cmd>32</max_thrust_cmd><min_thrust_cmd>-32</min_thrust_cmd></plugin>
+    <link name="thruster6"><pose>0 0.109 0.077 0 -1.570796 0</pose>
+      <inertial><mass>0.05</mass><inertia><ixx>0.0001</ixx><iyy>0.0001</iyy><izz>0.0001</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial>
+      <visual name="helice"><pose>0 0 0 0 0 -1.570796</pose><geometry><mesh><uri>model://bluerov2/meshes/t200_cw_prop.dae</uri></mesh></geometry></visual>
+    </link>
+    <joint name="thruster6_joint" type="revolute"><parent>base_link</parent><child>thruster6</child><axis><xyz>1 0 0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+    <plugin filename="gz-sim-thruster-system" name="gz::sim::systems::Thruster"><namespace>bluerov2</namespace><joint_name>thruster6_joint</joint_name><thrust_coefficient>0.02</thrust_coefficient><fluid_density>1025</fluid_density><propeller_diameter>0.1</propeller_diameter><velocity_control>true</velocity_control><use_angvel_cmd>false</use_angvel_cmd><max_thrust_cmd>32</max_thrust_cmd><min_thrust_cmd>-32</min_thrust_cmd></plugin>
+    <plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics">
+      <link_name>base_link</link_name><water_density>1025</water_density>
+      <xDotU>0</xDotU><yDotV>0</yDotV><zDotW>0</zDotW><kDotP>0</kDotP><mDotQ>0</mDotQ><nDotR>0</nDotR>
+      <xU>-4.0</xU><yV>-6.2</yV><zW>-5.2</zW><kP>-0.6</kP><mQ>-0.6</mQ><nR>-0.6</nR>
+      <xUabsU>-18.2</xUabsU><yVabsV>-21.7</yVabsV><zWabsW>-37.0</zWabsW><kPabsP>-1.5</kPabsP><mQabsQ>-1.5</mQabsQ><nRabsR>-1.5</nRabsR>
+    </plugin>
+    <plugin filename="gz-sim-odometry-publisher-system" name="gz::sim::systems::OdometryPublisher"><odom_frame>world</odom_frame><robot_base_frame>base_link</robot_base_frame><dimensions>3</dimensions><odom_publish_frequency>50</odom_publish_frequency></plugin>
+  </model>
+</sdf>

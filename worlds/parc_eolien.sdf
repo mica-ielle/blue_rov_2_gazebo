@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="parc_eolien">
+    <physics name="4ms" type="ignored"><max_step_size>0.004</max_step_size><real_time_factor>1.0</real_time_factor></physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+    <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy">
+      <graded_buoyancy><default_density>1025</default_density><density_change><above_depth>0</above_depth><density>1.2</density></density_change></graded_buoyancy>
+      <enable>bluerov2</enable>
+    </plugin>
+    <scene><ambient>0.16 0.32 0.36 1</ambient><background>0.03 0.18 0.26 1</background><grid>false</grid><shadows>true</shadows></scene>
+    <light name="soleil" type="directional"><pose>0 0 100 0 0 0</pose><cast_shadows>true</cast_shadows><diffuse>0.38 0.58 0.55 1</diffuse><specular>0.2 0.2 0.2 1</specular><direction>0.4 0.5 -0.75</direction></light>
+    <gui fullscreen="0">
+      <plugin filename="MinimalScene" name="3D View"><gz-gui><title>Vue 3D</title><property type="bool" key="showTitleBar">false</property><property type="string" key="state">docked</property></gz-gui><engine>ogre2</engine><scene>scene</scene><ambient_light>0.16 0.32 0.36</ambient_light><background_color>0.03 0.18 0.26</background_color><camera_pose>-60.0 -8.1 -12.9987 0 0.2 1.570796</camera_pose><camera_clip><near>0.05</near><far>2500</far></camera_clip></plugin>
+      <plugin filename="GzSceneManager" name="Scene Manager"><gz-gui><property key="resizable" type="bool">false</property><property key="width" type="double">5</property><property key="height" type="double">5</property><property key="state" type="string">floating</property><property key="showTitleBar" type="bool">false</property></gz-gui></plugin>
+      <plugin filename="InteractiveViewControl" name="Interactive view control"><gz-gui><property key="resizable" type="bool">false</property><property key="width" type="double">5</property><property key="height" type="double">5</property><property key="state" type="string">floating</property><property key="showTitleBar" type="bool">false</property></gz-gui></plugin>
+      <plugin filename="CameraTracking" name="Camera Tracking"><gz-gui><property key="resizable" type="bool">false</property><property key="width" type="double">5</property><property key="height" type="double">5</property><property key="state" type="string">floating</property><property key="showTitleBar" type="bool">false</property></gz-gui></plugin>
+      <plugin filename="WorldControl" name="World control"><gz-gui><title>Controle</title><property type="bool" key="showTitleBar">false</property><property type="bool" key="resizable">false</property><property type="double" key="height">72</property><property type="double" key="width">121</property><property type="double" key="z">1</property><property type="string" key="state">floating</property><anchors target="3D View"><line own="left" target="left"/><line own="bottom" target="bottom"/></anchors></gz-gui><play_pause>true</play_pause><step>true</step><start_paused>false</start_paused></plugin>
+      <plugin filename="ImageDisplay" name="Image Display"><gz-gui><title>Camera du ROV</title><property key="state" type="string">docked</property></gz-gui><topic>bluerov2/camera</topic><topic_picker>false</topic_picker></plugin>
+      <plugin filename="MarkerManager" name="Marker manager"><gz-gui><property key="resizable" type="bool">false</property><property key="width" type="double">5</property><property key="height" type="double">5</property><property key="state" type="string">floating</property><property key="showTitleBar" type="bool">false</property></gz-gui></plugin>
+      <plugin filename="EntityTree" name="Entity tree"><gz-gui><property type="string" key="state">docked</property></gz-gui></plugin>
+    </gui>
+    <include><uri>model://parc_eolien</uri></include>
+    <include><uri>model://navire</uri><name>navire</name><pose>-60.0 -32.0 0 0 0 0</pose></include>
+    <include><uri>model://bluerov2</uri><name>bluerov2</name><pose>-60.0 -6.5 -13.4987 0 0 1.570796</pose></include>
+    <model name="rotor_1"><pose>-61.6417 -154.5105 70.0 0 0 0</pose>
+      <link name="rotor"><gravity>false</gravity><inertial><mass>1000</mass><inertia><ixx>100000</ixx><iyy>100000</iyy><izz>100000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><visual name="rotor"><geometry><mesh><uri>model://parc_eolien/meshes/e1_rotor.obj</uri></mesh></geometry><material><ambient>0.88 0.9 0.91 1.0</ambient><diffuse>0.88 0.9 0.91 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link>
+      <joint name="axe" type="revolute"><parent>world</parent><child>rotor</child><axis><xyz expressed_in="__model__">0.342 0.9397 0.0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>axe</joint_name><initial_velocity>-0.9844</initial_velocity></plugin>
+    </model>
+    <model name="rotor_2"><pose>-61.6417 -4.5105 70.0 0 0 0</pose>
+      <link name="rotor"><gravity>false</gravity><inertial><mass>1000</mass><inertia><ixx>100000</ixx><iyy>100000</iyy><izz>100000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><visual name="rotor"><geometry><mesh><uri>model://parc_eolien/meshes/e2_rotor.obj</uri></mesh></geometry><material><ambient>0.88 0.9 0.91 1.0</ambient><diffuse>0.88 0.9 0.91 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link>
+      <joint name="axe" type="revolute"><parent>world</parent><child>rotor</child><axis><xyz expressed_in="__model__">0.342 0.9397 0.0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>axe</joint_name><initial_velocity>-1.0263</initial_velocity></plugin>
+    </model>
+    <model name="rotor_3"><pose>-61.6417 145.4895 70.0 0 0 0</pose>
+      <link name="rotor"><gravity>false</gravity><inertial><mass>1000</mass><inertia><ixx>100000</ixx><iyy>100000</iyy><izz>100000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><visual name="rotor"><geometry><mesh><uri>model://parc_eolien/meshes/e3_rotor.obj</uri></mesh></geometry><material><ambient>0.88 0.9 0.91 1.0</ambient><diffuse>0.88 0.9 0.91 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link>
+      <joint name="axe" type="revolute"><parent>world</parent><child>rotor</child><axis><xyz expressed_in="__model__">0.342 0.9397 0.0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>axe</joint_name><initial_velocity>-1.0681</initial_velocity></plugin>
+    </model>
+    <model name="rotor_4"><pose>108.3583 -154.5105 70.0 0 0 0</pose>
+      <link name="rotor"><gravity>false</gravity><inertial><mass>1000</mass><inertia><ixx>100000</ixx><iyy>100000</iyy><izz>100000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><visual name="rotor"><geometry><mesh><uri>model://parc_eolien/meshes/e4_rotor.obj</uri></mesh></geometry><material><ambient>0.88 0.9 0.91 1.0</ambient><diffuse>0.88 0.9 0.91 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link>
+      <joint name="axe" type="revolute"><parent>world</parent><child>rotor</child><axis><xyz expressed_in="__model__">0.342 0.9397 0.0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>axe</joint_name><initial_velocity>-1.1100</initial_velocity></plugin>
+    </model>
+    <model name="rotor_5"><pose>108.3583 -4.5105 70.0 0 0 0</pose>
+      <link name="rotor"><gravity>false</gravity><inertial><mass>1000</mass><inertia><ixx>100000</ixx><iyy>100000</iyy><izz>100000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><visual name="rotor"><geometry><mesh><uri>model://parc_eolien/meshes/e5_rotor.obj</uri></mesh></geometry><material><ambient>0.88 0.9 0.91 1.0</ambient><diffuse>0.88 0.9 0.91 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link>
+      <joint name="axe" type="revolute"><parent>world</parent><child>rotor</child><axis><xyz expressed_in="__model__">0.342 0.9397 0.0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>axe</joint_name><initial_velocity>-1.1519</initial_velocity></plugin>
+    </model>
+    <model name="rotor_6"><pose>108.3583 145.4895 70.0 0 0 0</pose>
+      <link name="rotor"><gravity>false</gravity><inertial><mass>1000</mass><inertia><ixx>100000</ixx><iyy>100000</iyy><izz>100000</izz><ixy>0</ixy><ixz>0</ixz><iyz>0</iyz></inertia></inertial><visual name="rotor"><geometry><mesh><uri>model://parc_eolien/meshes/e6_rotor.obj</uri></mesh></geometry><material><ambient>0.88 0.9 0.91 1.0</ambient><diffuse>0.88 0.9 0.91 1.0</diffuse><specular>0.1 0.1 0.1 1</specular></material></visual></link>
+      <joint name="axe" type="revolute"><parent>world</parent><child>rotor</child><axis><xyz expressed_in="__model__">0.342 0.9397 0.0</xyz><limit><lower>-1e16</lower><upper>1e16</upper></limit></axis></joint>
+      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>axe</joint_name><initial_velocity>-1.1938</initial_velocity></plugin>
+    </model>
+  </world>
+</sdf>

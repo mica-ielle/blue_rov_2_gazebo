@@ -1,0 +1,6 @@
+Maillages models/bluerov2/meshes/*.dae :
+  depot https://github.com/clydemcqueen/bluerov2_gz (package.xml : licence MIT, version 0.7.0, mainteneur Clyde McQueen).
+  Aucun fichier LICENSE separe n'a ete trouve dans le depot ; fichiers telecharges le 24/11/2026, non modifies.
+  BlueROV2 et T200 sont des produits de Blue Robotics ; ce projet n'est pas affilie a Blue Robotics.
+Autres maillages, monde et scripts : projet ROV, generes pour cet envoi.
+Les coefficients hydrodynamiques sont approximatifs et a verifier avant toute utilisation scientifique.
